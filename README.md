@@ -110,11 +110,12 @@ Written on 11 December 2026 from live data. Every figure comes from the release'
 | Account | Posts read | Likes and reposts read | Questions diffed | Breaking changes | Stable views | Shipped | Credits | Seconds | Codename |
 |---|---|---|---|---|---|---|---|---|---|
 | [`@seldo.com`](https://breaking-changes-2026.netlify.app/r/seldo.com) | 1,942 | 1,953 | 10 | 1 | 2 | 9 | 2.30 | 19 | Git Gone Agentic |
+| [`@danabra.mov`](https://breaking-changes-2026.netlify.app/r/danabra.mov) | 1,898 | 1,806 | 11 | 3 | 3 | 10 | 2.93 | 23 | Lean Lux Idealist |
 | [`@netlify.com`](https://breaking-changes-2026.netlify.app/r/netlify.com) | 960 | 117 | 12 | 0 | 6 | 10 | 2.18 | 17 | Prompt To Production |
 | [`@bsky.app`](https://breaking-changes-2026.netlify.app/r/bsky.app) | 360 | 942 | 5 | 0 | 1 | 7 | 1.03 | 9 | Cashtag Cider Carousel |
 | [`@atproto.com`](https://breaking-changes-2026.netlify.app/r/atproto.com) | 182 | 33 | 8 | 0 | 3 | 10 | 0.73 | 10 | Scope Spaces Jam |
 
-A release costs **1.56 credits on average** across these four, under a cent of model usage at Netlify's
+A release costs **1.83 credits on average** across these five, about one cent of model usage at Netlify's
 180 credits per dollar.
 
 ## What the desk refuses
