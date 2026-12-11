@@ -205,9 +205,24 @@ function breaking(r: Release): HTMLElement {
       "Breaking changes",
       "label-breaking",
       "No breaking changes this year",
-      r.stable.length
-        ? "Every view you stated twice, months apart, held. Your API is stable."
-        : `The desk diffed ${plural(r.stats.questions, "question", "questions")} you came back to and found no view that moved.`,
+      null,
+      h(
+        "div",
+        { class: "stable-release" },
+        h("span", { class: "sr-check", "aria-hidden": "true" }),
+        h(
+          "div",
+          {},
+          h("strong", {}, "Stable release"),
+          h(
+            "p",
+            { class: "muted" },
+            r.stats.questions
+              ? `The desk diffed ${plural(r.stats.questions, "question", "questions")} you kept coming back to. ${r.stable.length ? `${plural(r.stable.length, "view", "views")} held all year and none changed.` : "None of them moved."} Your API is stable.`
+              : "Not enough posts that state a view to diff this year. Your API is stable by default.",
+          ),
+        ),
+      ),
     );
   }
   return part(

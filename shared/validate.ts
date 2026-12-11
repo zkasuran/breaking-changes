@@ -2,6 +2,7 @@
 // Shape checks for a release read back from storage or from the API. Anything that fails is
 // dropped, so the page never renders a field it did not expect. Post links must point at bsky.app.
 
+import { SENSITIVE } from "./text.ts";
 import type { Change, Influence, Job, JobState, LogLine, Quote, Release, Shipped, Stable, Topic } from "./year.ts";
 
 type Obj = Record<string, unknown>;
@@ -72,7 +73,7 @@ function change(x: unknown): Change | null {
   const then = str(c?.then, 160);
   const now = str(c?.now, 160);
   const kind = KINDS.find((k) => k === c?.kind);
-  if (!c || !after || !topic || !then || !now || !kind) return null;
+  if (!c || !after || !topic || !then || !now || !kind || SENSITIVE.test(`${topic} ${then} ${now}`)) return null;
   const before = c.before === null ? null : quote(c.before);
   if (c.before !== null && !before) return null;
   return { topic, kind, before, after, then, now, influences: list(c.influences, 3, influence) };
@@ -84,7 +85,7 @@ function stable(x: unknown): Stable | null {
   const last = quote(s?.last);
   const topic = str(s?.topic, 80);
   const view = str(s?.view, 160);
-  return s && first && last && topic && view ? { topic, view, first, last } : null;
+  return s && first && last && topic && view && !SENSITIVE.test(`${topic} ${view}`) ? { topic, view, first, last } : null;
 }
 
 function shipped(x: unknown): Shipped | null {
@@ -100,7 +101,7 @@ function topic(x: unknown): Topic | null {
   const t = obj(x);
   const label = str(t?.label, 60);
   const q = Array.isArray(t?.quarters) ? t.quarters.slice(0, 4).map((v) => Math.min(1, Math.max(0, num(v)))) : [];
-  if (!t || !label || q.length !== 4) return null;
+  if (!t || !label || q.length !== 4 || SENSITIVE.test(label)) return null;
   const trend = t.trend === "added" || t.trend === "deprecated" ? t.trend : "steady";
   const examples = list(t.examples, 3, (e) => {
     const o = obj(e);

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-zkasuran-SAND-1.0
-// GET  /api/release?who=<handle or DID>   the release, or the live build log while it is written
+// GET  /api/release?who=<handle or DID>   the release or the live build log while it is written
 // POST /api/release {"who": "<handle>"}   queues a build when there is no fresh release
 
 import type { Config, Context } from "@netlify/functions";
@@ -11,9 +11,9 @@ import { allowBuild, claimJob, didForHandle, ipHash, jobIsLive, readJob, readRel
 
 const REFUSALS: Record<Refusal, string> = {
   account: "This account was already written twice today. Its release will be here tomorrow.",
-  ip: "You have written today's releases from this address. Come back tomorrow, or read the featured ones.",
-  day: "Today's free releases are all written. Come back tomorrow, or read the featured ones.",
-  credits: "Today's model budget is spent. Come back tomorrow, or read the featured ones.",
+  ip: "You have written today's releases from this address. Come back tomorrow or read the featured ones.",
+  day: "Today's free releases are all written. Come back tomorrow or read the featured ones.",
+  credits: "Today's model budget is spent. Come back tomorrow or read the featured ones.",
   month: "This month's model budget is spent. The featured releases are still here to read.",
 };
 

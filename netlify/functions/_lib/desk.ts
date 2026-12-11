@@ -9,7 +9,9 @@
 // data by this code, so a model cannot put words in anyone's mouth.
 
 import { LIMITS } from "../../../shared/limits.ts";
-import { matchScore, quarterOf, tidy, tokensOf, words } from "../../../shared/text.ts";
+import { matchScore, quarterOf, SENSITIVE, tidy, tokensOf, words } from "../../../shared/text.ts";
+
+export { SENSITIVE };
 import type { Change, ChangeKind, Influence, OwnPost, Quote, ReadPost, Release, Shipped, Stable, Topic, Trend, Year } from "../../../shared/year.ts";
 import { type Ask, Meter, parseJsonObject } from "./ai.ts";
 import { addContext, addCounts, type Fetch, pool } from "./bluesky.ts";
@@ -115,7 +117,7 @@ export function readFinder(raw: Record<string, unknown> | null, byId: Map<string
   for (const x of objects(raw?.questions)) {
     const question = tidy(x.question, 120);
     const keywords = strings(x.keywords, 16, 40).map((k) => k.toLowerCase());
-    if (!question || keywords.length < 2) continue;
+    if (!question || keywords.length < 2 || SENSITIVE.test(question)) continue;
     const posts = strings(x.posts, 12, 12).filter((id) => {
       const p = byId.get(id);
       return p !== undefined && matchScore(`${p.text} ${p.link?.title ?? ""}`, keywords) >= 1;
@@ -313,7 +315,8 @@ export function readTopics(raw: Record<string, unknown> | null, sample: ReadPost
   const topics: Topic[] = [];
   labels.forEach((label, i) => {
     const m = members[i] ?? [];
-    if (!label || m.length < 3 || /^(technology|tech|daily life|life|media|news|misc|other|general|entertainment|culture|humor|humour)$/i.test(label)) return;
+    if (!label || m.length < 3 || SENSITIVE.test(label) || /^(technology|tech|daily life|life|media|news|misc|other|general|entertainment|culture|humor|humour)$/i.test(label))
+      return;
     const q: [number, number, number, number] = [0, 0, 0, 0];
     for (const r of m) q[quarterOf(r.at)] += 1;
     const quarters = q.map((n, k) => (perQuarter[k] ? n / perQuarter[k] : 0)) as [number, number, number, number];
@@ -477,7 +480,9 @@ export async function buildRelease(year: Year, deps: DeskDeps): Promise<Release>
       return null;
     }
   });
-  const confirmed = checked.filter((x): x is NonNullable<typeof x> => x !== null).slice(0, LIMITS.CHANGES_MAX);
+  const confirmed = checked
+    .filter((x): x is NonNullable<typeof x> => x !== null && !SENSITIVE.test(`${x.change.topic} ${x.change.then} ${x.change.now}`))
+    .slice(0, LIMITS.CHANGES_MAX);
   const stableChecked = await pool(stableFound.slice(0, LIMITS.STABLE_MAX + 2), 4, async (st) => {
     try {
       const r = meter.add(await deps.ask("gemini", MODELS.checker, CHECKER_SYSTEM, stablePrompt(year.handle, st), 300));
@@ -488,7 +493,7 @@ export async function buildRelease(year: Year, deps: DeskDeps): Promise<Release>
   });
   const changedUrls = new Set(confirmed.flatMap((c) => [c.change.before?.url, c.change.after.url]));
   const stable = stableChecked
-    .filter((s): s is Stable => s !== null && !changedUrls.has(s.first.url) && !changedUrls.has(s.last.url))
+    .filter((s): s is Stable => s !== null && !SENSITIVE.test(`${s.topic} ${s.view}`) && !changedUrls.has(s.first.url) && !changedUrls.has(s.last.url))
     .sort((a, b) => (a.first.at < b.first.at ? -1 : 1))
     .slice(0, LIMITS.STABLE_MAX);
 

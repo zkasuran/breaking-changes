@@ -22,7 +22,8 @@ function fakeNet(fx: Fixture): { fetch: Fetch; seen: string[] } {
     const url = new URL(raw);
     seen.push(url.origin + url.pathname);
     const p = url.searchParams;
-    if (url.pathname.endsWith("com.atproto.identity.resolveHandle")) return p.get("handle") === "someone.fixture.social" ? json({ did: DID }) : json({ error: "InvalidRequest", message: "Unable to resolve handle" }, 400);
+    if (url.pathname.endsWith("com.atproto.identity.resolveHandle"))
+      return p.get("handle") === "someone.fixture.social" ? json({ did: DID }) : json({ error: "InvalidRequest", message: "Unable to resolve handle" }, 400);
     if (url.pathname.endsWith("app.bsky.actor.getProfile")) return json({ did: DID, handle: "someone.fixture.social", displayName: "Some One", labels: fx.labels ?? [] });
     if (url.origin === "https://plc.directory") return json({ service: [{ id: "#atproto_pds", type: "AtprotoPersonalDataServer", serviceEndpoint: fx.pds ?? PDS }] });
     if (url.pathname.endsWith("com.atproto.repo.listRecords")) {
@@ -49,7 +50,11 @@ function fakeNet(fx: Fixture): { fetch: Fetch; seen: string[] } {
       return json({
         posts: uris
           .filter((u) => u.includes(FRIEND))
-          .map((u) => ({ uri: u, author: { did: FRIEND, handle: "friend.fixture.social", displayName: "Friend" }, record: { text: `Friend post ${u.slice(-3)}`, createdAt: "2026-02-01T00:00:00.000Z" } })),
+          .map((u) => ({
+            uri: u,
+            author: { did: FRIEND, handle: "friend.fixture.social", displayName: "Friend" },
+            record: { text: `Friend post ${u.slice(-3)}`, createdAt: "2026-02-01T00:00:00.000Z" },
+          })),
       });
     }
     return json({ error: "NotFound" }, 404);

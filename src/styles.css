@@ -1880,3 +1880,44 @@ blockquote {
     max-width: 520px;
   }
 }
+
+.stable-release {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-left: 4px solid var(--stable);
+  border-radius: var(--r);
+  padding: 18px 20px;
+  max-width: 760px;
+}
+
+.stable-release strong {
+  font-size: 17px;
+}
+
+.stable-release p {
+  margin-top: 4px;
+}
+
+.sr-check {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--stable-soft);
+  position: relative;
+}
+
+.sr-check::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 8px;
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid var(--stable);
+  border-bottom: 2px solid var(--stable);
+  transform: rotate(-45deg);
+}

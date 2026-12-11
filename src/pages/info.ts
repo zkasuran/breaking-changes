@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-zkasuran-SAND-1.0
-// How it works, and the developer page.
+// How it works and the developer page.
 
 import { LIMITS } from "../../shared/limits.ts";
 import { h, link } from "../lib/dom.ts";
@@ -16,7 +16,7 @@ function rows(items: [string, string][]): HTMLElement {
 
 export const how: View = (main) => {
   main.append(
-    pageHead("How it works", "A release desk for your year", "Your public Bluesky year goes in. Release notes come out, and every line in them links to the post that proves it."),
+    pageHead("How it works", "A release desk for your year", "Your public Bluesky year goes in. Release notes come out. Every line in them links to the post that proves it."),
     section(
       "desk",
       "The release desk",
@@ -37,7 +37,7 @@ export const how: View = (main) => {
             h(
               "p",
               {},
-              "One pass over every post you wrote since July 2025 that can carry a view. It lists up to 12 specific questions you stated a view on more than once, with the posts and the words you used, and the things you shipped this year.",
+              "One pass over every post you wrote since July 2025 that can carry a view. It lists up to 12 specific questions you stated a view on more than once, with the posts and the words you used. It also lists the things you shipped this year.",
             ),
           ),
         ),
@@ -106,13 +106,13 @@ export const how: View = (main) => {
           "Read",
           "Your likes and reposts sorted into topics by Claude, then counted per quarter. Added means a topic grew to at least twice its first half share in the second half; deprecated is the reverse.",
         ],
-        ["Dependencies and contributors", "The accounts you liked most, and the accounts you started following this year that you then read the most."],
+        ["Dependencies and contributors", "The accounts you liked most. Then the accounts you started following this year that you read the most since."],
       ]),
     ),
     section(
       "privacy",
       "Privacy and data",
-      "Public posts only, and your opt-out holds",
+      "Public posts only. Your opt-out holds",
       null,
       rows([
         [
@@ -121,10 +121,10 @@ export const how: View = (main) => {
         ],
         ["What is skipped", "The desk is told to leave out partisan politics, elections, religion, health, sexuality and personal relationships."],
         ["Opted out", "Accounts that ask apps not to show them to signed-out people (the !no-unauthenticated label) are refused before anything is read."],
-        ["What is kept", "The finished release, so its link works, and a hashed visitor address for the daily limits. No sign-in, no cookies, no trackers."],
+        ["What is kept", "The finished release, so its link works. A hashed visitor address for the daily limits. No sign-in, no cookies, no trackers."],
         [
           "Limits",
-          `${LIMITS.BUILDS_PER_IP_PER_DAY} new releases per visitor and ${LIMITS.BUILDS_PER_DAY} in total per day, and a release is rewritten at most weekly, so the model budget lasts the month.`,
+          `${LIMITS.BUILDS_PER_IP_PER_DAY} new releases per visitor and ${LIMITS.BUILDS_PER_DAY} in total per day. A release is rewritten at most weekly, so the model budget lasts the month.`,
         ],
       ]),
     ),
@@ -189,7 +189,7 @@ export const developers: View = (main) => {
           "Input",
           "Handles and DIDs are parsed against strict patterns. Repository hosts from DID documents must be public https names, so a crafted document cannot aim a fetch inside the network.",
         ],
-        ["Output", "Every field is shape checked on the server and again in the browser, and rendered as text, never as HTML. Post links must point at bsky.app."],
+        ["Output", "Every field is shape checked on the server and again in the browser. It is rendered as text, never as HTML. Post links must point at bsky.app."],
         ["Spend", `Daily caps per visitor and overall, ${LIMITS.CREDITS_PER_DAY} credits a day and ${LIMITS.CREDITS_PER_MONTH} a month for models, rate limits on the API.`],
       ]),
       h("p", {}, link("https://github.com/zkasuran/breaking-changes", "Read the source on GitHub")),

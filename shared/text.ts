@@ -61,3 +61,10 @@ export function quarterOf(iso: string): 0 | 1 | 2 | 3 {
 export function tokensOf(s: string): number {
   return Math.ceil(s.length / 3.3);
 }
+
+/**
+ * A second line of defence behind the prompts: labels and views that touch politics, religion,
+ * health or identity never reach the page, even when a model let one through.
+ */
+export const SENSITIVE =
+  /(politic|partisan|election|\bvot(e|es|ing)\b|immigra|deport|trump|biden|harris|obama|democrat|republican|\bgop\b|maga|congress|senate|parliament|government|abortion|\bguns?\b|israel|gaza|palestin|ukrain|russia|\b(war|warfare)\b|genocide|protest|police|religio|church|mosque|\bgod\b|faith|health|covid|vaccin|\bmedic|disease|sexual|lgbt|\btrans\b|gender|racis|\brace\b)/i;

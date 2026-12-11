@@ -17,7 +17,21 @@ describe("parseWho", () => {
   });
 
   it("refuses anything that is not a well-formed public handle", () => {
-    for (const bad of ["", " ", "a b.com", "javascript:alert(1)", "../../etc/passwd", "box.local", "x.internal", "did:plc:short", "did:key:z6Mk", "<img>.com", "a".repeat(301), "-bad.com", "bad-.com"]) {
+    for (const bad of [
+      "",
+      " ",
+      "a b.com",
+      "javascript:alert(1)",
+      "../../etc/passwd",
+      "box.local",
+      "x.internal",
+      "did:plc:short",
+      "did:key:z6Mk",
+      "<img>.com",
+      "a".repeat(301),
+      "-bad.com",
+      "bad-.com",
+    ]) {
       expect(parseWho(bad), bad).toBeNull();
     }
     expect(parseWho(42)).toBeNull();

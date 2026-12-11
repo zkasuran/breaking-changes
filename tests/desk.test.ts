@@ -18,7 +18,15 @@ import {
 } from "../netlify/functions/_lib/desk.ts";
 import type { Change, OwnPost, ReadPost, Year } from "../shared/year.ts";
 
-const post = (id: string, at: string, text: string): OwnPost => ({ id, uri: `at://did:plc:me/app.bsky.feed.post/${id}`, url: `https://bsky.app/profile/me.fixture.social/post/${id}`, at, text, likes: 0, reposts: 0 });
+const post = (id: string, at: string, text: string): OwnPost => ({
+  id,
+  uri: `at://did:plc:me/app.bsky.feed.post/${id}`,
+  url: `https://bsky.app/profile/me.fixture.social/post/${id}`,
+  at,
+  text,
+  likes: 0,
+  reposts: 0,
+});
 const readPost = (id: string, at: string, text: string): ReadPost => ({
   id,
   uri: `at://did:plc:friend/app.bsky.feed.post/${id}`,
@@ -53,7 +61,10 @@ function year(): Year {
     name: "Me",
     avatar: null,
     posts: POSTS.map((p) => ({ ...p })),
-    read: [...READ, ...Array.from({ length: 12 }, (_, i) => readPost(`r${10 + i}`, `2026-0${(i % 9) + 1}-05T00:00:00.000Z`, `Filler post number ${i} about dogs and terminal agents`))],
+    read: [
+      ...READ,
+      ...Array.from({ length: 12 }, (_, i) => readPost(`r${10 + i}`, `2026-0${(i % 9) + 1}-05T00:00:00.000Z`, `Filler post number ${i} about dogs and terminal agents`)),
+    ],
     follows: [{ did: "did:plc:friend", at: "2026-01-02T00:00:00.000Z" }],
     counts: { posts: 6, postsThisYear: 5, likes: 16, reposts: 0, follows: 1, unreadable: 0, capped: false },
     fetchedAt: "2026-12-11T00:00:00.000Z",
@@ -94,7 +105,11 @@ describe("readDiff", () => {
   const seen = [byId.get("p1")!, byId.get("p3")!, byId.get("p4")!, byId.get("p5")!];
 
   it("turns a confident change between two seen posts into a candidate", () => {
-    const d = readDiff({ verdict: "changed", before: "p1", after: "p4", kind: "reversed", then: "You thought agents were toys.", now: "You let agents do real work.", confidence: 0.9 }, Q, seen);
+    const d = readDiff(
+      { verdict: "changed", before: "p1", after: "p4", kind: "reversed", then: "You thought agents were toys.", now: "You let agents do real work.", confidence: 0.9 },
+      Q,
+      seen,
+    );
     expect(d.candidate).toMatchObject({ before: "p1", after: "p4", kind: "reversed" });
   });
 
@@ -115,7 +130,11 @@ describe("readChecker", () => {
   const c: Candidate = { before: "p1", after: "p4", kind: "reversed", topic: "Terminal agents", then: "t", now: "n", keywords: [] };
 
   it("copies both quotes from the posts, whatever the model says", () => {
-    const change = readChecker({ verdict: "change", kind: "reversed", topic: "Terminal agents", then: "You thought they were toys.", now: "You use them daily.", confidence: 0.95, text: "INVENTED QUOTE" }, c, byId);
+    const change = readChecker(
+      { verdict: "change", kind: "reversed", topic: "Terminal agents", then: "You thought they were toys.", now: "You use them daily.", confidence: 0.95, text: "INVENTED QUOTE" },
+      c,
+      byId,
+    );
     expect(change?.before?.text).toBe(byId.get("p1")?.text);
     expect(change?.after.text).toBe(byId.get("p4")?.text);
     expect(JSON.stringify(change)).not.toContain("INVENTED");
@@ -185,15 +204,37 @@ describe("buildRelease", () => {
       if (system === DIFFER_SYSTEM) {
         return user.includes("GUIs better")
           ? reply({ verdict: "stable", before: "p3", after: "p5", now: "You prefer GUIs to terminals.", topic: "GUIs versus terminals", confidence: 0.9 })
-          : reply({ verdict: "changed", before: "p1", after: "p4", kind: "reversed", then: "You thought terminal agents were toys.", now: "You let them do real work.", topic: "Terminal coding agents", confidence: 0.9 });
+          : reply({
+              verdict: "changed",
+              before: "p1",
+              after: "p4",
+              kind: "reversed",
+              then: "You thought terminal agents were toys.",
+              now: "You let them do real work.",
+              topic: "Terminal coding agents",
+              confidence: 0.9,
+            });
       }
       if (system === CHECKER_SYSTEM) {
         if (user.includes("Claimed view held all year")) return reply({ verdict: "same", view: "You prefer GUIs to terminals.", confidence: 0.9 });
         return user.includes("EARLIER POST")
-          ? reply({ verdict: "change", kind: "reversed", topic: "Terminal coding agents", then: "You thought terminal agents were toys.", now: "You let them do real work.", confidence: 0.92 })
+          ? reply({
+              verdict: "change",
+              kind: "reversed",
+              topic: "Terminal coding agents",
+              then: "You thought terminal agents were toys.",
+              now: "You let them do real work.",
+              confidence: 0.92,
+            })
           : reply({ verdict: "no", confidence: 0.9 });
       }
-      if (system.startsWith("You find the posts")) return reply({ picks: [{ id: "r3", why: "Shows agents doing real work." }, { id: "r4", why: "Outside the window." }] });
+      if (system.startsWith("You find the posts"))
+        return reply({
+          picks: [
+            { id: "r3", why: "Shows agents doing real work." },
+            { id: "r4", why: "Outside the window." },
+          ],
+        });
       return reply({ codename: "Terminal Velocity", summary: "You shipped a street history site — and changed your mind, and kept your GUIs." });
     };
     const r = await buildRelease(year(), { ask, fetch: async () => new Response("{}", { status: 404 }), now: new Date("2026-12-11T00:00:00Z") });
@@ -219,5 +260,17 @@ describe("buildRelease", () => {
     expect(r.stable).toEqual([]);
     expect(r.shipped).toEqual([]);
     expect(r.codename).toBe("Stable Release");
+  });
+});
+
+describe("sensitive topics", () => {
+  it("never shows a politics, religion, health or identity label, even when a model lets one through", async () => {
+    const { SENSITIVE } = await import("../netlify/functions/_lib/desk.ts");
+    for (const label of ["Immigration enforcement", "US elections", "Trump administration", "Gaza", "Church life", "Covid vaccines", "Gender politics", "Police violence"])
+      expect(SENSITIVE.test(label), label).toBe(true);
+    for (const label of ["AI coding agents", "Dog photos", "Star Wars films", "Formula 1", "Open source software", "Discworld", "Comedic films", "Ice hockey", "Transformers"])
+      expect(SENSITIVE.test(label), label).toBe(false);
+    const sample = [1, 2, 3, 4].map((i) => readPost(`s${i}`, `2026-0${i}-10T00:00:00.000Z`, "x"));
+    expect(readTopics({ topics: ["Immigration enforcement"], posts: { s1: 1, s2: 1, s3: 1, s4: 1 } }, sample)).toEqual([]);
   });
 });
