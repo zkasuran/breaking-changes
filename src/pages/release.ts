@@ -29,26 +29,29 @@ function logBox(lines: Job["log"]): HTMLElement {
   return h("ol", { class: "log", "aria-label": "Build log" }, ...lines.map((l) => h("li", {}, h("span", { class: "log-t" }, secs(l.ms)), h("span", { class: "log-x" }, l.text))));
 }
 
-function stepList(state: JobState): HTMLElement {
+function stepList(state: JobState, log: Job["log"]): HTMLElement {
   const order = STEPS.map((s) => s.state);
   const at = state === "queued" ? -1 : state === "done" ? order.length : order.indexOf(state);
+  // Tracing runs only when a change was confirmed; when the desk moved past it, say so.
+  const traced = log.some((l) => l.text.includes("looks through what you read"));
   return h(
     "ol",
     { class: "steps" },
-    ...STEPS.map((s, i) =>
-      h(
+    ...STEPS.map((s, i) => {
+      const skipped = s.state === "tracing" && i < at && !traced;
+      return h(
         "li",
-        { class: i < at ? "done" : i === at ? "now" : "" },
+        { class: skipped ? "skip" : i < at ? "done" : i === at ? "now" : "" },
         h("span", { class: "step-dot", "aria-hidden": "true" }),
-        h("span", { class: "step-label" }, s.label),
+        h("span", { class: "step-label" }, skipped ? `${s.label} (no change to trace)` : s.label),
         h("span", { class: `step-who who-${s.who.toLowerCase()}` }, s.who),
-      ),
-    ),
+      );
+    }),
   );
 }
 
 function buildingView(handle: string): { el: HTMLElement; update: (job: Job | null) => void } {
-  const steps = h("div", {}, stepList("queued"));
+  const steps = h("div", {}, stepList("queued", []));
   const log = h("div", { class: "terminal-body" }, logBox([]));
   const el = h(
     "section",
@@ -79,7 +82,7 @@ function buildingView(handle: string): { el: HTMLElement; update: (job: Job | nu
     if (job.state !== state) {
       state = job.state;
       clear(steps);
-      steps.append(stepList(job.state));
+      steps.append(stepList(job.state, job.log));
     }
     if (job.log.length !== shown) {
       shown = job.log.length;
