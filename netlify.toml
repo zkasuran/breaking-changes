@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: LicenseRef-zkasuran-SAND-1.0
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[dev]
+  framework = "#custom"
+  command = "npx vite --port 5174 --strictPort"
+  targetPort = 5174
+  port = 8889
+
+# The single-page app answers these routes; /api/* belongs to functions.
+[[redirects]]
+  from = "/r/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/how"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/developers"
+  to = "/index.html"
+  status = 200
+
+# Anything else is the app's own not-found page, with a real 404 status.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 404

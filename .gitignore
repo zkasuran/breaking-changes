@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.netlify/
+/submit/
+*.log
+.env
+.env.*
+/test-results/
+/artifacts/
+.exp/

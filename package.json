@@ -1,0 +1,34 @@
+{
+  "name": "breakingchanges",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Breaking Changes: your year on Bluesky as release notes, with the views you changed and the posts that changed them.",
+  "license": "LicenseRef-zkasuran-SAND-1.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "build": "vite build",
+    "verify": "bash verify.sh",
+    "netlify:dev": "netlify dev"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.20.0",
+    "@google/genai": "3.9.0",
+    "@netlify/blobs": "11.1.13",
+    "openai": "7.72.0"
+  },
+  "devDependencies": {
+    "@netlify/functions": "7.0.0",
+    "@types/node": "22.20.8",
+    "fast-check": "4.11.0",
+    "playwright": "1.65.2",
+    "typescript": "6.0.3",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  }
+}

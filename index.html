@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>Breaking Changes: your 2026 on Bluesky, written as release notes</title>
+<meta name="description" content="Type a Bluesky handle and get your 2026 as release notes: what you shipped, what you read and the views you changed, each linked to the post that proves it.">
+<meta name="theme-color" content="#e8590c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Breaking Changes">
+<meta property="og:title" content="Breaking Changes: your 2026 release notes">
+<meta property="og:description" content="What you shipped, what you read and the views you changed this year, each linked to the post that proves it.">
+<meta property="og:url" content="https://breaking-changes-2026.netlify.app/">
+<meta property="og:image" content="https://breaking-changes-2026.netlify.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="sr-only" href="#app">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" data-nav aria-label="Breaking Changes, home">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" class="mark">
+        <path class="mark-tag" d="M3 6.5A3.5 3.5 0 0 1 6.5 3h7.1l-2.3 5.2 3.4 2.6-2.6 6.2 2.9 2.4L13.2 25H6.5A3.5 3.5 0 0 1 3 21.5Z"/>
+        <path class="mark-acc" d="M16.8 3h4.7A3.5 3.5 0 0 1 25 6.5v15a3.5 3.5 0 0 1-3.5 3.5h-5.1l1.9-4.6-2.9-2.4 2.6-6.2-3.4-2.6Z"/>
+        <circle class="mark-hole" cx="8" cy="8" r="1.6"/>
+      </svg>
+      <span>Breaking Changes</span>
+    </a>
+    <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <div class="nav-item">
+        <button class="nav-trigger" type="button" aria-haspopup="true" aria-expanded="false">Releases</button>
+        <ul class="submenu" role="menu">
+          <li role="none"><a role="menuitem" href="/#write" data-nav><strong>Write yours</strong><span>Type a Bluesky handle, get your 2026</span></a></li>
+          <li role="none"><a role="menuitem" href="/r/seldo.com" data-nav><strong>@seldo.com</strong><span>Talks, sites and a change of mind about git</span></a></li>
+          <li role="none"><a role="menuitem" href="/r/netlify.com" data-nav><strong>@netlify.com</strong><span>A year of launches, from Netlify itself</span></a></li>
+          <li role="none"><a role="menuitem" href="/r/pfrazee.com" data-nav><strong>@pfrazee.com</strong><span>A year of building on atproto</span></a></li>
+        </ul>
+      </div>
+      <div class="nav-item">
+        <button class="nav-trigger" type="button" aria-haspopup="true" aria-expanded="false">How it works</button>
+        <ul class="submenu" role="menu">
+          <li role="none"><a role="menuitem" href="/how#desk" data-nav><strong>The release desk</strong><span>Three models, one Netlify AI Gateway</span></a></li>
+          <li role="none"><a role="menuitem" href="/how#receipts" data-nav><strong>Every line has a receipt</strong><span>Quotes come from your posts, never a model</span></a></li>
+          <li role="none"><a role="menuitem" href="/how#sections" data-nav><strong>Reading your release</strong><span>Breaking, stable, shipped, read</span></a></li>
+          <li role="none"><a role="menuitem" href="/how#privacy" data-nav><strong>Privacy and data</strong><span>Public posts only, and your opt-out holds</span></a></li>
+        </ul>
+      </div>
+      <div class="nav-item">
+        <button class="nav-trigger" type="button" aria-haspopup="true" aria-expanded="false">Developers</button>
+        <ul class="submenu" role="menu">
+          <li role="none"><a role="menuitem" href="/developers#api" data-nav><strong>Release API</strong><span>Any release as JSON</span></a></li>
+          <li role="none"><a role="menuitem" href="/developers#gateway" data-nav><strong>AI Gateway calls</strong><span>Which model does what, and what it costs</span></a></li>
+          <li role="none"><a role="menuitem" href="/developers#source" data-nav><strong>Source and security</strong><span>The code, the gate and the limits on spend</span></a></li>
+        </ul>
+      </div>
+      <button class="icon-btn" id="theme" type="button" aria-pressed="false" aria-label="Switch theme">
+        <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="app" tabindex="-1">
+  <div class="wrap section"><div class="skeleton boot"></div></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Breaking Changes. Built on Netlify, written by three models through Netlify AI Gateway.</span>
+    <nav aria-label="Footer">
+      <a href="/how" data-nav>How it works</a>
+      <a href="/developers" data-nav>Developers</a>
+      <a href="/how#privacy" data-nav>Privacy</a>
+      <a href="https://github.com/zkasuran/breaking-changes" rel="noopener noreferrer">Source</a>
+    </nav>
+  </div>
+</footer>
+<noscript><div class="wrap section">Breaking Changes needs JavaScript to write your release notes.</div></noscript>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
