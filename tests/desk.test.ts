@@ -119,7 +119,7 @@ describe("readDiff", () => {
     expect(readDiff({ verdict: "changed", before: "p1", after: "p4", then: "a", now: "b", confidence: 0.3 }, Q, seen).candidate).toBeUndefined();
   });
 
-  it("keeps a stable view only when its posts are at least two months apart", () => {
+  it("keeps a stable view only when its posts are at least eight weeks apart", () => {
     expect(readDiff({ verdict: "stable", before: "p3", after: "p5", now: "You prefer GUIs.", confidence: 0.9 }, Q, seen).stable?.view).toBe("You prefer GUIs.");
     const near = [post("a", "2026-03-01T00:00:00.000Z", "GUIs win"), post("b", "2026-03-20T00:00:00.000Z", "GUIs still win")];
     expect(readDiff({ verdict: "stable", before: "a", after: "b", now: "You prefer GUIs.", confidence: 0.9 }, Q, near).stable).toBeUndefined();

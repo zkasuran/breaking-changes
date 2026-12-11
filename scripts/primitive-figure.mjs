@@ -53,8 +53,8 @@ h1{font-size:40px;line-height:1.1;letter-spacing:-.025em;font-weight:800;margin:
 <p class="sub">Claude finds the questions you kept coming back to. GPT diffs your posts on each one, oldest first. Gemini rereads both posts of every claimed change and drops what it cannot confirm, then finds what you read before it. Models return post ids only: every quote is copied from the real post.</p>
 <div class="grid">
   <div>
-    <div class="lab"><b>1</b>Live on the site <span>The desk writing @bsky.app's release, captured on production</span></div>
-    <div class="frame"><div class="bar"><i></i><i></i><i></i><code>breaking-changes-2026.netlify.app/r/bsky.app</code></div><img src="${A("building.png")}" alt=""></div>
+    <div class="lab"><b>1</b>Live on the site <span>The desk writing @atproto.com's release, captured on production</span></div>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><code>breaking-changes-2026.netlify.app/r/atproto.com</code></div><img src="${A("building.png")}" alt=""></div>
   </div>
   <div>
     <div class="lab"><b>2</b>On every release <span>What the desk did, the models and the cost</span></div>

@@ -266,7 +266,7 @@ function breaking(r: Release): HTMLElement {
 
 function stable(r: Release): HTMLElement {
   if (r.stable.length === 0)
-    return part("stable", "Stable", "label-stable", "No view stated twice, months apart", "A stable view needs two posts at least two months apart that say the same thing.");
+    return part("stable", "Stable", "label-stable", "No view stated twice, months apart", "A stable view needs two posts at least eight weeks apart that say the same thing.");
   return part(
     "stable",
     "Stable",

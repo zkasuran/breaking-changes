@@ -33,6 +33,8 @@ export const LIMITS = {
   /** Breaking changes and stable views printed in one release. */
   CHANGES_MAX: 8,
   STABLE_MAX: 8,
+  /** Days between the first and the last post of a view held all year. */
+  STABLE_GAP_DAYS: 56,
   SHIPPED_MAX: 10,
   /** Liked posts the influence judge reads for one change. */
   INFLUENCE_POOL: 30,

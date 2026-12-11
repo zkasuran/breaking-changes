@@ -167,7 +167,7 @@ ${lines}
 
 Read them in order. Only posts that state @${handle}'s own view on this exact question count; ignore the rest.
 - "changed": a later post (dated ${LIMITS.YEAR}) holds a different view from an earlier one. Give both ids. A new detail, a different product or a joke is not a change.
-- "stable": they state the same view in posts at least two months apart. Give the earliest and the latest of those posts.
+- "stable": they state the same view in posts at least eight weeks apart. Give the earliest and the latest of those posts.
 - "unclear": anything else.
 
 Answer with only JSON:
@@ -237,7 +237,7 @@ export function readDiff(raw: Record<string, unknown> | null, q: Question, seen:
   }
   if (raw.verdict === "stable" && before && after && now && conf >= 0.7) {
     const gap = Date.parse(after.at) - Date.parse(before.at);
-    if (gap >= 55 * 86400_000) return { stable: { topic, view: now, first: quoteOf(before), last: quoteOf(after) } };
+    if (gap >= LIMITS.STABLE_GAP_DAYS * 86400_000) return { stable: { topic, view: now, first: quoteOf(before), last: quoteOf(after) } };
   }
   return {};
 }

@@ -27,10 +27,9 @@ export default async (req: Request): Promise<void> => {
     await logJob(did, "reading", `Reading @${handle}'s public year on Bluesky`);
     const year = await readYear({ kind: "did", did }, { onProgress: (text) => logJob(did, "reading", text).then(() => undefined) });
     if (year.posts.length + year.read.length < 5) {
-      await logJob(did, "failed", "Not enough public posts or likes in 2026 to write release notes.", {
-        code: "quiet",
-        message: `@${year.handle} has ${year.posts.length} posts and ${year.read.length} readable likes and reposts since ${LIMITS.POSTS_FROM.slice(0, 7)}.`,
-      });
+      const n = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
+      const message = `@${year.handle} has ${n(year.posts.length, "post", "posts")} and ${n(year.read.length, "like or repost", "likes and reposts")} we could read since ${LIMITS.POSTS_FROM.slice(0, 7)}. A release needs a few more.`;
+      await logJob(did, "failed", "Not enough public posts or likes to write release notes.", { code: "quiet", message });
       return;
     }
     const release = await buildRelease(year, {

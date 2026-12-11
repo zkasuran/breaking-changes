@@ -85,7 +85,7 @@ export const how: View = (main) => {
         { class: "ticks" },
         h("li", {}, "Models only ever answer with post ids and short labels. The code copies each quote from your own post, so a model cannot put words in your mouth."),
         h("li", {}, "An id a model makes up is dropped: it must exist, sit in the set that model was shown and come in the right order."),
-        h("li", {}, "A change needs two vendors to agree. A view held all year needs two posts at least two months apart and the same second check."),
+        h("li", {}, "A change needs two vendors to agree. A view held all year needs two posts at least eight weeks apart and the same second check."),
         h("li", {}, 'Posts where you say it yourself ("I used to think", "changed my mind") are found by the code and checked the same way.'),
       ),
     ),
@@ -100,7 +100,7 @@ export const how: View = (main) => {
           "Read before the change",
           "Posts you liked or reposted between the two dates that argue for the new view. Liking a post before you change your mind does not prove it changed it, so the release shows them as what you read, not as the cause.",
         ],
-        ["Stable", "A view you stated at least twice, two months or more apart, with no change between."],
+        ["Stable", "A view you stated at least twice, eight weeks or more apart, with no change between."],
         ["Shipped", "Posts where you announced something you made: a product, a release, an article, a talk or a video."],
         [
           "Read",
