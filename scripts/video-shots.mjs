@@ -28,7 +28,11 @@ if (mode === "parts") {
   const layout = { width: 1125, height: 1000 };
   const browser = await chromium.launch({ channel: "chrome" });
   const parts = [
-    { name: "change", clip: { sel: ".change", has: "Astra" }, items: [".diff-file", ".diff-line.del .diff-view", ".diff-line.add .diff-view", ".diff-line.add blockquote", ".inf-head", ".inf"] },
+    {
+      name: "change",
+      clip: { sel: ".change", has: "Astra" },
+      items: [".diff-file", ".diff-line.del .diff-view", ".diff-line.add .diff-view", ".diff-line.add blockquote", ".inf-head", ".inf"],
+    },
     { name: "stable", clip: { sel: ".stables" }, items: [".stable"] },
     { name: "shipped", clip: { sel: ".ships", from: 2, to: 7, child: ".ship" }, items: [".ship"] },
     { name: "read", clip: { sel: ".topics", from: 0, to: 5, child: ".topic" }, items: [".topic header"] },
@@ -134,13 +138,22 @@ let last = "";
 while (Date.now() - started < 240_000) {
   if ((await page.locator(".rel-code").count()) > 0) break;
   if ((await page.locator(".building").count()) === 0) {
-    const notice = await page.locator(".notice").first().textContent({ timeout: 200 }).catch(() => null);
+    const notice = await page
+      .locator(".notice")
+      .first()
+      .textContent({ timeout: 200 })
+      .catch(() => null);
     if (notice) throw new Error(`the page shows a notice instead of a build: ${notice.slice(0, 200)}`);
     await page.waitForTimeout(150);
     continue;
   }
   const lines = await page.locator(".log li").count();
-  const now = (await page.locator(".steps li.now .step-label").first().textContent({ timeout: 200 }).catch(() => "")) ?? "";
+  const now =
+    (await page
+      .locator(".steps li.now .step-label")
+      .first()
+      .textContent({ timeout: 200 })
+      .catch(() => "")) ?? "";
   const key = `${lines}|${now}`;
   if (key !== last) {
     last = key;

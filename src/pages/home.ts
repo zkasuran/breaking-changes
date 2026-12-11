@@ -2,11 +2,11 @@
 // The home page: the handle box, a real breaking change from a featured release, the desk and
 // the featured releases.
 
-import { FEATURED } from "../../shared/featured.ts";
+import { DEMO_VIDEO, FEATURED } from "../../shared/featured.ts";
 import { parseWho } from "../../shared/handle.ts";
 import type { Change } from "../../shared/year.ts";
 import { getFeatured, getRelease, writeRelease } from "../lib/api.ts";
-import { clear, h } from "../lib/dom.ts";
+import { clear, h, safeHref, svg } from "../lib/dom.ts";
 import type { View } from "../router.ts";
 import { avatar, cap, chip, monthYear, n, plural, postLink, section } from "../ui/blocks.ts";
 
@@ -16,6 +16,18 @@ const KIND_LABEL: Record<Change["kind"], string> = {
   hardened: "Hardened",
   "self-reported": "Changed, in your words",
 };
+
+/** A link to the demo video, with a play mark. Nothing renders until the video exists. */
+export function demoLink(): HTMLElement | null {
+  if (!DEMO_VIDEO) return null;
+  const icon = svg(
+    "svg",
+    { width: 20, height: 20, viewBox: "0 0 24 24", "aria-hidden": "true" },
+    svg("circle", { cx: 12, cy: 12, r: 11, fill: "currentColor", opacity: 0.14 }),
+    svg("path", { d: "M10 8.2v7.6l6.2-3.8z", fill: "currentColor" }),
+  );
+  return h("p", { class: "demo-link" }, h("a", { href: safeHref(DEMO_VIDEO.url), rel: "noopener noreferrer", target: "_blank" }, icon, `Watch the ${DEMO_VIDEO.length} demo`));
+}
 
 /** The handle box. Used on the home page and on the release page's "write another" band. */
 export function handleForm(navigate: (to: string) => void, autofocus = false): HTMLElement {
@@ -257,6 +269,7 @@ export const home: View = (main, { navigate }) => {
             h("span", { class: "muted" }, "Try "),
             ...FEATURED.flatMap((f, i) => [i ? h("span", { class: "muted" }, " · ") : null, h("a", { href: `/r/${f}`, "data-nav": "" }, `@${f}`)]),
           ),
+          demoLink(),
         ),
         heroVisual(),
       ),

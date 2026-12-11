@@ -5,9 +5,10 @@ import { LIMITS } from "../../shared/limits.ts";
 import { h, link } from "../lib/dom.ts";
 import type { View } from "../router.ts";
 import { section } from "../ui/blocks.ts";
+import { demoLink } from "./home.ts";
 
-function pageHead(eyebrow: string, title: string, lede: string): HTMLElement {
-  return h("section", { class: "page-head" }, h("div", { class: "wrap" }, h("span", { class: "eyebrow" }, eyebrow), h("h1", {}, title), h("p", { class: "lede" }, lede)));
+function pageHead(eyebrow: string, title: string, lede: string, extra: HTMLElement | null = null): HTMLElement {
+  return h("section", { class: "page-head" }, h("div", { class: "wrap" }, h("span", { class: "eyebrow" }, eyebrow), h("h1", {}, title), h("p", { class: "lede" }, lede), extra));
 }
 
 function rows(items: [string, string][]): HTMLElement {
@@ -16,7 +17,12 @@ function rows(items: [string, string][]): HTMLElement {
 
 export const how: View = (main) => {
   main.append(
-    pageHead("How it works", "A release desk for your year", "Your public Bluesky year goes in. Release notes come out. Every line in them links to the post that proves it."),
+    pageHead(
+      "How it works",
+      "A release desk for your year",
+      "Your public Bluesky year goes in. Release notes come out. Every line in them links to the post that proves it.",
+      demoLink(),
+    ),
     section(
       "desk",
       "The release desk",

@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://breaking-changes-2026.netlify.app"><b>Live site</b></a> ·
+  <a href="https://youtu.be/qtaa2BBBPGo"><b>Demo video</b></a> ·
   <a href="#try-it-in-60-seconds">Try it</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="SECURITY.md">Security</a> ·
@@ -34,6 +35,11 @@ For **[@seldo.com](https://breaking-changes-2026.netlify.app/r/seldo.com)** the 
 and 1,953 likes and reposts in 19 seconds for 2.30 Netlify credits**: 10 questions diffed, 1 breaking
 change (he used to say git was a superpower to master; by May 2026 Claude Code did all his git),
 2 views held all year and 9 launches. Every line links to the post that proves it.
+
+<p align="center">
+  <a href="https://youtu.be/qtaa2BBBPGo"><img src="docs/assets/demo-video.jpg" alt="The Breaking Changes demo video on YouTube, 2:45: a release-notes card with a removed row, an added row and a diffstat" width="70%"></a><br>
+  <a href="https://youtu.be/qtaa2BBBPGo"><b>Watch the 2:45 demo</b></a>: the desk writing @danabra.mov's release live on production, then the release it wrote.
+</p>
 
 <p align="center">
   <picture>
@@ -193,6 +199,7 @@ E2E_BASE=https://breaking-changes-2026.netlify.app ./verify.sh    # adds the 33 
 | Every release is read from Bluesky's live public records and written by live models through Netlify AI Gateway | Nothing in the product |
 | The quotes are the posts themselves, copied by the code and linked to bsky.app | |
 | The screenshots above are captures of the live site ([`scripts/readme-shots.mjs`](scripts/readme-shots.mjs)). The build view is a live build of `@atproto.com` ([`scripts/primitive-shot.mjs`](scripts/primitive-shot.mjs)) | |
+| The demo video is cut from captures of the live site on 11 December 2026. [`scripts/video-shots.mjs`](scripts/video-shots.mjs) followed the `@danabra.mov` build on production and saved the release parts | |
 
 ## Repository
 

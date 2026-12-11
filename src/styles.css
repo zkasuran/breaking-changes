@@ -1933,3 +1933,20 @@ blockquote {
 .steps li.skip .step-dot {
   border-style: dashed;
 }
+
+.demo-link {
+  margin-top: 14px;
+}
+
+.demo-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.demo-link a:hover span,
+.demo-link a:hover {
+  text-decoration: underline;
+}
