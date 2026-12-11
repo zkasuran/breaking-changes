@@ -1,0 +1,24 @@
+Breaking Changes
+Copyright (c) 2026 zkasuran. Licensed under LicenseRef-zkasuran-SAND-1.0, see LICENSE.
+
+The repository does not bundle third-party code. These packages are installed from npm and keep
+their own licences:
+
+  @anthropic-ai/sdk 1.20.0  Apache-2.0  (runtime)
+  @google/genai 3.9.0  Apache-2.0  (runtime)
+  @netlify/blobs 11.1.13  MIT  (runtime)
+  openai 7.72.0  Apache-2.0  (runtime)
+  @netlify/functions 7.0.0  MIT  (build and test)
+  @types/node 22.20.8  MIT  (build and test)
+  fast-check 4.11.0  MIT  (build and test)
+  playwright 1.65.2  Apache-2.0  (build and test)
+  typescript 6.0.3  Apache-2.0  (build and test)
+  vite 8.4.2  MIT  (build and test)
+  vitest 5.1.2  MIT  (build and test)
+
+The deployed functions bundle the runtime packages above under their licences:
+Apache-2.0 for @anthropic-ai/sdk, openai and @google/genai, MIT for @netlify/blobs.
+
+Releases quote public Bluesky posts. Each quote links to its post on bsky.app and stays its
+author's. The reader uses the public atproto APIs (public.api.bsky.app, plc.directory and each
+account's own repository host) with no account and no key.

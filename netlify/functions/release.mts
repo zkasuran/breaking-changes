@@ -7,7 +7,7 @@ import { parseWho } from "../../shared/handle.ts";
 import { LIMITS } from "../../shared/limits.ts";
 import { lookup, ReadError } from "./_lib/bluesky.ts";
 import { json, problem, readJson, secret, today } from "./_lib/http.ts";
-import { allowBuild, claimJob, didForHandle, ipHash, jobIsLive, readJob, readRelease, rememberHandle, type Refusal } from "./_lib/store.ts";
+import { allowBuild, claimJob, didForHandle, ipHash, jobIsLive, monthCredits, readJob, readRelease, rememberHandle, secretOk, type Refusal } from "./_lib/store.ts";
 
 const REFUSALS: Record<Refusal, string> = {
   account: "This account was already written twice today. Its release will be here tomorrow.",
@@ -30,7 +30,7 @@ async function get(url: URL): Promise<Response> {
 }
 
 async function post(req: Request, context: Context): Promise<Response> {
-  const body = (await readJson(req)) as { who?: unknown } | undefined;
+  const body = (await readJson(req)) as { who?: unknown; rebuild?: unknown } | undefined;
   const who = parseWho(body?.who);
   if (!who) return problem(400, "bad_handle", "Type a Bluesky handle like seldo.com or name.bsky.social");
   let prof;
@@ -43,18 +43,22 @@ async function post(req: Request, context: Context): Promise<Response> {
   if (prof.optedOut) return problem(403, "opted_out", "This account asks apps not to show it to people who are signed out, so we do not write its release.");
   await rememberHandle(prof.handle, prof.did);
 
+  const key = secret();
+  if (!key) return problem(503, "not_configured", "The desk is not configured");
+  // The site owner can write featured releases and rewrite them with the desk secret. Visitor caps do
+  // not apply to the owner; the monthly model ceiling still does.
+  const operator = secretOk(req.headers.get("x-desk-secret"), key);
   const release = await readRelease(prof.did);
-  if (release && Date.now() - Date.parse(release.builtAt) < LIMITS.RELEASE_FRESH_MS) return json({ status: "ready", handle: prof.handle });
+  const fresh = release !== null && Date.now() - Date.parse(release.builtAt) < LIMITS.RELEASE_FRESH_MS;
+  if (fresh && !(operator && body?.rebuild === true)) return json({ status: "ready", handle: prof.handle });
   const existing = await readJob(prof.did);
   if (existing && jobIsLive(existing.job)) return json({ status: "building", handle: prof.handle }, 202);
   if (existing?.job.state === "failed" && Date.now() - Date.parse(existing.job.updatedAt) < 5 * 60_000 && !release) {
     return json({ status: "failed", handle: prof.handle, job: existing.job });
   }
 
-  const key = secret();
-  if (!key) return problem(503, "not_configured", "The desk is not configured");
   const day = today();
-  const refusal = await allowBuild(day, ipHash(context.ip ?? "unknown", key, day), prof.did);
+  const refusal = operator ? ((await monthCredits(day)) >= LIMITS.CREDITS_PER_MONTH ? "month" : null) : await allowBuild(day, ipHash(context.ip ?? "unknown", key, day), prof.did);
   if (refusal) {
     if (release) return json({ status: "ready", handle: prof.handle });
     return problem(429, `busy_${refusal}`, REFUSALS[refusal]);

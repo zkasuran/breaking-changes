@@ -143,6 +143,12 @@ export async function allowBuild(day: string, ip: string, account: string): Prom
   return ok ? null : (refusal ?? "day");
 }
 
+/** Credits spent on models so far this month. */
+export async function monthCredits(day: string): Promise<number> {
+  const month = day.slice(0, 7);
+  return validMonth(await guards().get(`m/${month}`, { type: "json" }), month).credits;
+}
+
 /** Adds what a finished build spent to today's and this month's totals. */
 export async function addSpend(day: string, credits: number): Promise<void> {
   const month = day.slice(0, 7);

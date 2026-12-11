@@ -1,16 +1,26 @@
 // Captures a live build on the production site at 2x: the build view every 1.5 s while the desk
 // works, then the finished release header and its build log. Frames go to /tmp/bc-live/.
-// Usage: node scripts/primitive-shot.mjs <handle> [base-url]
+// Usage: DESK_SECRET=... node scripts/primitive-shot.mjs <handle> [base-url] [--rebuild]
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
 
 const handle = process.argv[2] ?? "bsky.app";
-const base = process.argv[3] ?? "https://breaking-changes-2026.netlify.app";
+const base = process.argv[3] && !process.argv[3].startsWith("--") ? process.argv[3] : "https://breaking-changes-2026.netlify.app";
 const out = "/tmp/bc-live";
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome" });
 const ctx = await browser.newContext({ viewport: { width: 1360, height: 900 }, deviceScaleFactor: 2, colorScheme: "light" });
 const page = await ctx.newPage();
+// The owner queues the build with the desk secret (read from the environment, never printed), then the
+// page follows it like any visitor's build.
+if (process.env.DESK_SECRET) {
+  const res = await fetch(`${base}/api/release`, {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-desk-secret": process.env.DESK_SECRET },
+    body: JSON.stringify({ who: handle, rebuild: process.argv.includes("--rebuild") }),
+  });
+  console.log("queued", res.status, (await res.json()).status);
+}
 await page.goto(`${base}/r/${handle}`, { waitUntil: "load" });
 const started = Date.now();
 let n = 0;
