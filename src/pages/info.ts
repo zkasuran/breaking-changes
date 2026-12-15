@@ -198,7 +198,7 @@ export const developers: View = (main) => {
         ["Output", "Every field is shape checked on the server and again in the browser. It is rendered as text, never as HTML. Post links must point at bsky.app."],
         ["Spend", `Daily caps per visitor and overall, ${LIMITS.CREDITS_PER_DAY} credits a day and ${LIMITS.CREDITS_PER_MONTH} a month for models, rate limits on the API.`],
       ]),
-      h("p", {}, link("https://github.com/zkasuran/breaking-changes", "Read the source on GitHub")),
+      h("p", {}, link("https://github.com/zkasuran/breaking-changes", "Read the source on GitHub"), " · ", link("https://gitlab.com/zkasuran/breaking-changes", "GitLab mirror")),
     ),
   );
 };

@@ -16,6 +16,10 @@
 </p>
 
 <p align="center">
+  <b>Netlify Unwrapped submission complete.</b> Entered 11 December 2026. Source mirror: <a href="https://gitlab.com/zkasuran/breaking-changes">gitlab.com/zkasuran/breaking-changes</a>
+</p>
+
+<p align="center">
   <img alt="Built on Netlify AI Gateway" src="https://img.shields.io/badge/built%20on-Netlify%20AI%20Gateway-d9480f?style=flat-square">
   <img alt="Tests" src="https://img.shields.io/badge/tests-34%20passing-2ea44f?style=flat-square">
   <img alt="Browser checks" src="https://img.shields.io/badge/browser%20checks-33%20passing-2ea44f?style=flat-square">

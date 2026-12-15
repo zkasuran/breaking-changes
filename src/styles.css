@@ -1672,6 +1672,52 @@ blockquote {
   color: var(--muted);
 }
 
+/* ---- source mirror strip, above the footer on every page */
+
+.mirror-bar {
+  border-top: 1px solid var(--edge-strong);
+  background: var(--acc-soft);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.mirror-bar .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.mirror-tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--acc-text);
+}
+
+.mirror-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--acc-text);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--acc-text);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.mirror-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.mirror-link code { font-family: var(--font-mono); font-size: 13px; }
+
+.mirror-note { flex: 1 1 320px; color: var(--muted); }
+
+.mirror-note b { color: var(--ink); }
+
 .toast {
   position: fixed;
   left: 50%;
